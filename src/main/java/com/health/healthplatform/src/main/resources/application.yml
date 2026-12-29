@@ -1,0 +1,36 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: health-platform
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/health_platform?useUnicode=true&characterEncoding=utf8
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher  # 修复SpringFox与Spring Boot 2.7+的兼容性问题
+
+health-platform:
+  admin:
+    # 简单约定一个管理员用户名，用于区分前端展示（后续可接入正式权限体系）
+    default-admin-username: admin
+    
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.health.healthplatform.entity
+
+# 默认起点（当客户端无法获取当前位置时后端回退使用）
+default:
+  start:
+    lng: 115.832777
+    lat: 28.724024
+
+amap:
+  key: ${AMAP_KEY:}
+
